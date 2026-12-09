@@ -135,6 +135,11 @@ def public_file(url):
     if path in PUBLIC_FILES:
         candidate = ROOT / PUBLIC_FILES[path]
         return candidate if candidate.resolve() == candidate else None
+    if path == "/blog/":
+        path = "/blog/index.html"
+    if re.fullmatch(r"/blog/(?:[a-z0-9]+(?:-[a-z0-9]+)*\.html|blog\.css)", path):
+        candidate = ROOT / path.lstrip("/")
+        return candidate if candidate.resolve() == candidate else None
     if not path.startswith("/assets/"):
         return None
     parts = path[len("/assets/"):].split("/")
