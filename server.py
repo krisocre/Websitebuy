@@ -24,7 +24,8 @@ ROOT = Path(__file__).resolve().parent
 ASSETS = ROOT / "assets"
 SITE_KEY = hashlib.sha256(str(ROOT).encode()).hexdigest()[:24]
 PUBLIC_FILES = {"/": "index.html", "/index.html": "index.html",
-                "/style.css": "style.css", "/packages.js": "packages.js"}
+                "/style.css": "style.css", "/packages.js": "packages.js",
+                "/robots.txt": "robots.txt", "/sitemap.xml": "sitemap.xml"}
 ASSET_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".svg", ".avif", ".ico", ".woff2"}
 UNIT_PRICE_CAD = 20
 MAX_BODY_BYTES = 16 * 1024
